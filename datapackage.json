@@ -1,0 +1,363 @@
+{
+  "name": "pacific-decadal-oscillation",
+  "title": "Pacific Decadal Oscillation (PDO) Index",
+  "description": "The Pacific's long climate cycle has been in its cool phase every month since January 2020, 83 months in a row and the longest run on record. Monthly and yearly values of the PDO index since 1854.",
+  "keywords": [
+    "pacific decadal oscillation",
+    "pdo index",
+    "pdo index data",
+    "pdo cool phase",
+    "pacific climate cycle",
+    "north pacific sea surface temperature"
+  ],
+  "licenses": [
+    {
+      "name": "US-PD",
+      "title": "US federal government work, public domain in the US",
+      "path": "https://www.copyright.gov/title17/92chap1.html#105"
+    }
+  ],
+  "sources": [
+    {
+      "title": "NOAA National Centers for Environmental Information: Pacific Decadal Oscillation, ERSST v5",
+      "path": "https://www.ncei.noaa.gov/access/monitoring/pdo/"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "monthly",
+    "workflow": ".github/workflows/update.yml",
+    "gate": {
+      "resources": {
+        "pdo-monthly": {
+          "key": "date",
+          "dateField": "date",
+          "maxKeyLoss": 0
+        },
+        "pdo-annual": {
+          "key": "year",
+          "dateField": "year",
+          "maxKeyLoss": 0
+        }
+      }
+    }
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "name": "pdo-monthly",
+      "path": "data/pdo-monthly.csv",
+      "title": "PDO index, monthly since 1854",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "date"
+        ],
+        "fields": [
+          {
+            "name": "date",
+            "type": "date",
+            "description": "First day of the month."
+          },
+          {
+            "name": "pdo",
+            "type": "number",
+            "description": "PDO index. Negative is the cool phase, positive the warm phase."
+          }
+        ]
+      }
+    },
+    {
+      "name": "pdo-annual",
+      "path": "data/pdo-annual.csv",
+      "title": "PDO index, yearly average",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Year (complete years only)."
+          },
+          {
+            "name": "pdo_mean",
+            "type": "number",
+            "description": "Average of the 12 monthly values."
+          },
+          {
+            "name": "negative_months",
+            "type": "integer",
+            "description": "Months in the year with the index below zero."
+          }
+        ]
+      }
+    },
+    {
+      "name": "pdo-runs",
+      "path": "data/pdo-runs.csv",
+      "title": "Unbroken runs of positive or negative months",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "start"
+        ],
+        "fields": [
+          {
+            "name": "start",
+            "type": "date",
+            "description": "First month of the run."
+          },
+          {
+            "name": "end",
+            "type": "date",
+            "description": "Last month of the run (the latest month in the data if the run is still going)."
+          },
+          {
+            "name": "months",
+            "type": "integer",
+            "description": "Length of the run in months."
+          },
+          {
+            "name": "sign",
+            "type": "string",
+            "description": "positive, negative or zero."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "annual",
+      "title": "2024 was the Pacific's deepest cool phase in 170 years of records",
+      "description": "Average PDO index for each full year since 1854. Below zero, the water off North America's west coast is unusually cool and the middle of the North Pacific unusually warm. The 2024 average was −2.6.",
+      "resources": [
+        "pdo-annual"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 340,
+        "transform": [
+          {
+            "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+            "as": "yr"
+          },
+          {
+            "calculate": "toNumber(datum.pdo_mean)",
+            "as": "v"
+          },
+          {
+            "calculate": "datum.v < 0 ? 'Cool phase (below zero)' : 'Warm phase (above zero)'",
+            "as": "p"
+          }
+        ],
+        "layer": [
+          {
+            "mark": {
+              "type": "bar",
+              "width": 3.5
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "axis": {
+                  "title": null,
+                  "format": "d",
+                  "grid": false,
+                  "tickCount": 9
+                },
+                "scale": {
+                  "domain": [
+                    1852,
+                    2028
+                  ],
+                  "nice": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "PDO index, yearly average"
+                }
+              },
+              "color": {
+                "field": "p",
+                "type": "nominal",
+                "title": null,
+                "scale": {
+                  "domain": [
+                    "Cool phase (below zero)",
+                    "Warm phase (above zero)"
+                  ],
+                  "range": [
+                    "#111827",
+                    "#8b929d"
+                  ]
+                },
+                "legend": {
+                  "orient": "top"
+                }
+              },
+              "tooltip": [
+                {
+                  "field": "yr",
+                  "type": "quantitative",
+                  "title": "Year",
+                  "format": "d"
+                },
+                {
+                  "field": "v",
+                  "type": "quantitative",
+                  "title": "Yearly average",
+                  "format": ".2f"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.yr == 2024"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "right",
+              "dx": -6,
+              "dy": 4,
+              "fontSize": 12,
+              "color": "#374151",
+              "text": "2024: −2.6"
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative"
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "longest-runs",
+      "title": "The current cool spell has lasted 83 months, the longest since 1854",
+      "description": "The seven longest unbroken cool spells: months in a row with the PDO index below zero. The current one began in January 2020; the longest before it ended in 1953.",
+      "resources": [
+        "pdo-runs"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 260,
+        "transform": [
+          {
+            "filter": "datum.sign == 'negative'"
+          },
+          {
+            "calculate": "toNumber(datum.months)",
+            "as": "m"
+          },
+          {
+            "window": [
+              {
+                "op": "row_number",
+                "as": "n"
+              }
+            ],
+            "sort": [
+              {
+                "field": "m",
+                "order": "descending"
+              }
+            ]
+          },
+          {
+            "filter": "datum.n <= 7"
+          },
+          {
+            "calculate": "utcFormat(toDate(datum.start), '%b %Y') + ' to ' + utcFormat(toDate(datum.end), '%b %Y')",
+            "as": "s"
+          }
+        ],
+        "encoding": {
+          "y": {
+            "field": "s",
+            "type": "nominal",
+            "sort": {
+              "field": "m",
+              "order": "descending"
+            },
+            "axis": {
+              "title": null,
+              "labelLimit": 220
+            }
+          },
+          "x": {
+            "field": "m",
+            "type": "quantitative",
+            "axis": {
+              "title": "Months in a row below zero",
+              "tickCount": 5
+            }
+          }
+        },
+        "layer": [
+          {
+            "mark": {
+              "type": "bar"
+            },
+            "encoding": {
+              "color": {
+                "condition": {
+                  "test": "datum.n == 1",
+                  "value": "#111827"
+                },
+                "value": "#8b929d"
+              },
+              "tooltip": [
+                {
+                  "field": "s",
+                  "title": "Period"
+                },
+                {
+                  "field": "m",
+                  "type": "quantitative",
+                  "title": "Months"
+                }
+              ]
+            }
+          },
+          {
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 5,
+              "fontSize": 12,
+              "color": "#374151"
+            },
+            "encoding": {
+              "text": {
+                "field": "m",
+                "type": "quantitative"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
