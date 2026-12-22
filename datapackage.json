@@ -295,7 +295,7 @@
             "field": "s",
             "type": "nominal",
             "sort": {
-              "field": "m",
+              "field": "m", "op": "max",
               "order": "descending"
             },
             "axis": {
