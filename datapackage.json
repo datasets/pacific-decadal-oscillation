@@ -1,7 +1,7 @@
 {
   "name": "pacific-decadal-oscillation",
   "title": "Pacific Decadal Oscillation (PDO) Index",
-  "description": "The Pacific's long climate cycle has been in its cool phase every month since January 2020, 83 months in a row and the longest run on record. Monthly and yearly values of the PDO index since 1854.",
+  "description": "The Pacific's long climate cycle has been in its cool phase every month since January 2020, 83 months to November 2026 and the longest run on record. Monthly and yearly values of the PDO index since 1854.",
   "keywords": [
     "pacific decadal oscillation",
     "pdo index",
@@ -135,7 +135,7 @@
   "views": [
     {
       "name": "annual",
-      "title": "2024 was the Pacific's deepest cool phase in 170 years of records",
+      "title": "2024 was the most negative year for the Pacific's climate cycle in 170 years, at −2.6",
       "description": "Average PDO index for each full year since 1854. Below zero, the water off North America's west coast is unusually cool and the middle of the North Pacific unusually warm. The 2024 average was −2.6.",
       "resources": [
         "pdo-annual"
@@ -251,7 +251,7 @@
     },
     {
       "name": "longest-runs",
-      "title": "The current cool spell has lasted 83 months, the longest since 1854",
+      "title": "The cool spell that began in 2020 had lasted 83 months by November 2026, the longest since 1854",
       "description": "The seven longest unbroken cool spells: months in a row with the PDO index below zero. The current one began in January 2020; the longest before it ended in 1953.",
       "resources": [
         "pdo-runs"

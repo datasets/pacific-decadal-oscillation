@@ -15,11 +15,11 @@ When the index is negative, water along the west coast of North America is unusu
 - `data/pdo-annual.csv`: the average for each complete year and how many of its months were negative.
 - `data/pdo-runs.csv`: every unbroken run of positive or negative months, with its start, end and length.
 
-The index has no unit: zero is the long-run pattern, and larger numbers in either direction mean a stronger pattern.
+The index has no unit: zero means neither phase, and larger numbers in either direction mean a stronger pattern. It sits below zero more often than above it, in 63% of months since 1854. A few months come out at exactly zero and are listed as their own one-month runs.
 
 ## Caveats
 
-Ship measurements were sparse in the 19th century, so the early decades are less certain. NOAA's index is computed from its reconstructed sea surface temperatures (ERSST version 5) and follows the older University of Washington PDO index closely, but the two are not identical. The latest months can be revised.
+The yearly ranking is close: 2024 averaged −2.59 against −2.45 in 1894, and other versions of the index put 1894 first. The current run is the longest in those versions too. Ship measurements were sparse in the 19th century, so the early decades are less certain. NOAA's index is computed from its reconstructed sea surface temperatures (ERSST version 5) and follows the older University of Washington PDO index closely, but the two are not identical. The latest months can be revised.
 
 ## Source and licence
 
