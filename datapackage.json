@@ -175,10 +175,7 @@
                   "tickCount": 9
                 },
                 "scale": {
-                  "domain": [
-                    1852,
-                    2028
-                  ],
+                  "domainMin": 1852,
                   "nice": false
                 }
               },
